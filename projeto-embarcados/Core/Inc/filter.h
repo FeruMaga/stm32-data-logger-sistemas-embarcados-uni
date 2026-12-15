@@ -30,4 +30,3 @@ void butter2_init(Butter2State_t* s);
 double butter2_apply(Butter2State_t* s, double x, const FilterCoefficients_t* coeffs);
 
 #endif /* INC_FILTER_H_ */
-#endif /* INC_FILTER_H_ */

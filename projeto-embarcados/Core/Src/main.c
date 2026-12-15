@@ -86,6 +86,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
   if (hadc->Instance == ADC1)
   {
     ADC_Sensor_HandleDMA_Complete();
+  }
 }
 /* USER CODE END 0 */
 
@@ -128,7 +129,6 @@ int main(void)
   /* USER CODE BEGIN 2 */
   ADC_Sensor_Init(&hadc1);
 	SD_Logger_Init(&hspi2);
-	USB_Init(&hpcd_USB_FS);
 	ADC_Sensor_StartConversion();
   /* USER CODE END 2 */
 

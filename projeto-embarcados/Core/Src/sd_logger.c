@@ -59,10 +59,13 @@ SD_Status_t SD_Logger_WriteData(char* data) {
     }
 
     // Tenta abrir o arquivo de log (LOG_FILE_NAME).
-    // FA_OPEN_APPEND: Abre o arquivo para escrita, posicionando o cursor no final.
-    // Se o arquivo não existir, ele será criado.
-    // FA_WRITE: Habilita a permissão de escrita.
-    fr = f_open(&file, LOG_FILE_NAME, FA_OPEN_APPEND | FA_WRITE);
+    // FA_OPEN_ALWAYS cria o arquivo se não existir; o f_lseek posiciona no final
+    // (esta versão do FatFs não tem FA_OPEN_APPEND).
+    fr = f_open(&file, LOG_FILE_NAME, FA_OPEN_ALWAYS | FA_WRITE);
+    if (fr == FR_OK) {
+        fr = f_lseek(&file, f_size(&file));
+        if (fr != FR_OK) f_close(&file);
+    }
 
     // Verifica se a operação de abertura do arquivo foi bem-sucedida.
     if (fr == FR_OK) {

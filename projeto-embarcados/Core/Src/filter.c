@@ -12,7 +12,7 @@ void butter2_init(Butter2State_t* s) {
 }
 
 // Implementação da função para aplicar o filtro a uma nova amostra.
-void butter2_apply(Butter2State_t* s, double x, const FilterCoefficients_t* coeffs) {
+double butter2_apply(Butter2State_t* s, double x, const FilterCoefficients_t* coeffs) {
     // A equação de diferença do filtro digital IIR de 2ª ordem.
     // y[n] = B0*x[n] + B1*x[n-1] + B2*x[n-2] - A1*y[n-1] - A2*y[n-2]
     const double y = coeffs->B0 * x + coeffs->B1 * s->x1 + coeffs->B2 * s->x2

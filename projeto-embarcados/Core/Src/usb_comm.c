@@ -8,14 +8,11 @@
 
 #include "usb_comm.h"
 #include "usbd_cdc_if.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 extern CalibrationData_t gCalibrationData;
-
-void USB_Init(PCD_HandleTypeDef* hpcd) {
-    // Inicia o periférico USB Device (PCD).
-    // Prepara o hardware USB para comunicação.
-    HAL_PCD_Start(hpcd);
-}
 
 void USB_Receive(uint8_t* Buf, uint32_t Len) {
     char rx_buffer_copy[USB_RX_BUFFER_SIZE]; // Buffer local para copiar os dados recebidos.

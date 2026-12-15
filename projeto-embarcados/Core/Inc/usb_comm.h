@@ -8,11 +8,12 @@
 #ifndef INC_USB_COMM_H_
 #define INC_USB_COMM_H_
 
+#include "main.h"
+#include "adc_sensor.h"
+#include <stdbool.h>
+
 // Define o tamanho do buffer de recepção USB.
 #define USB_RX_BUFFER_SIZE 256
-
-void USB_Init(PCD_HandleTypeDef* hpcd);
-// Inicializa o periférico USB Device (PCD) do STM32.
 
 void USB_Receive(uint8_t* Buf, uint32_t Len);
 // Função callback chamada quando dados são recebidos via USB.

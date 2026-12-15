@@ -33,7 +33,4 @@ extern bool g_sd_card_full;
 // Prototipo da função de inicialização do módulo de log no cartão SD.
 void SD_Logger_Init(SPI_HandleTypeDef* hspi);
 
-// Prototipo original da função de escrita de dados no cartão SD.
-void SD_Logger_WriteData(char* data);
-
 #endif /* INC_SD_LOGGER_H_ */
