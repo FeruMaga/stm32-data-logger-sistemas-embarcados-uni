@@ -1,10 +1,8 @@
-.metadata/
-.settings/
-.cproject
-.project
-
+# STM32CubeIDE: build e workspace
 Debug/
 Release/
+.metadata/
+*.launch
 *.elf
 *.bin
 *.hex
@@ -14,9 +12,12 @@ Release/
 *.d
 *.su
 *.cyclo
+*.mk
+makefile
 
-.DS_Store
-Thumbs.db
-
+# Editores / SO
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
+~$*
