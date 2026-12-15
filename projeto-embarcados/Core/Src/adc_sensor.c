@@ -133,9 +133,7 @@ void ADC_Sensor_HandleDMA_Complete(void) {
 
     firstAdcRead = false; // Se a flag for usada para outras finalidades, mantenha e atualize.
 
-
-    // Reinicia a conversão do ADC via DMA imediatamente após o processamento.
-    HAL_ADC_Start_DMA(pAdcHandle, (uint32_t*)adcBuffer, NUM_ADC_CHANNELS);
+    // O DMA está em modo circular: não é preciso reiniciar a conversão aqui.
 }
 
 // --- Funções de Conversão (permanecem as mesmas) ---

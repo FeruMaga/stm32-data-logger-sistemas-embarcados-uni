@@ -24,13 +24,7 @@ void SD_Logger_Init(SPI_HandleTypeDef* hspi) {
     // Redefine a flag de cartão cheio para falso na inicialização.
     g_sd_card_full = false;
 
-    // Tenta vincular o driver de hardware do cartão SD (definido como USER_Driver)
-    if (FATFS_LinkDriver(&USER_Driver, USERPath) != 0) {
-        // Se houver um erro ao vincular o driver, envia uma mensagem via USB
-        // e chama o Error_Handler do sistema.
-        USB_Send("Erro ao linkar driver FATFS\r\n");
-        Error_Handler();
-    }
+    // O driver USER_Driver já é vinculado em MX_FATFS_Init(); vincular de novo estoura o array do FatFs (_VOLUMES = 1).
 
     // Tenta montar o sistema de arquivos FATFS no volume lógico.
     // O "" indica o volume padrão, e "1" indica que a montagem deve ser forçada (útil em alguns cenários).
@@ -41,8 +35,7 @@ void SD_Logger_Init(SPI_HandleTypeDef* hspi) {
         // Em caso de falha na montagem, assume-se que o cartão está inacessível para escrita.
         // A flag 'g_sd_card_full' é definida como true para evitar tentativas futuras de escrita.
         g_sd_card_full = true;
-        // Chama o Error_Handler do sistema para tratamento de erro crítico.
-        Error_Handler(); // Dependendo da sua estratégia de erro, pode parar aqui.
+        // Sem cartão o sistema continua rodando (USB e leituras seguem funcionando).
     }
 }
 
