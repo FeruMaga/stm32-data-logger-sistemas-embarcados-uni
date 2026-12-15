@@ -8,11 +8,13 @@
 
 #include "usb_comm.h"
 #include "usbd_cdc_if.h"
+#include "rtc_utils.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 extern CalibrationData_t gCalibrationData;
+extern RTC_HandleTypeDef hrtc;
 
 void USB_Receive(uint8_t* Buf, uint32_t Len) {
     char rx_buffer_copy[USB_RX_BUFFER_SIZE]; // Buffer local para copiar os dados recebidos.
@@ -25,6 +27,19 @@ void USB_Receive(uint8_t* Buf, uint32_t Len) {
     memcpy(rx_buffer_copy, Buf, Len);
     // Adiciona o terminador nulo para tratar a cópia como uma string C.
     rx_buffer_copy[Len] = '\0';
+
+    // Comando para acertar o relógio: DATA=AAAA-MM-DD HH:MM:SS
+    int ano, mes, dia, hora, min, seg;
+    if (sscanf(rx_buffer_copy, "DATA=%d-%d-%d %d:%d:%d", &ano, &mes, &dia, &hora, &min, &seg) == 6) {
+        if (ano >= 2000 && ano <= 2099 && mes >= 1 && mes <= 12 && dia >= 1 && dia <= 31 &&
+            hora >= 0 && hora <= 23 && min >= 0 && min <= 59 && seg >= 0 && seg <= 59) {
+            RTC_SetDateTime(&hrtc, hora, min, seg, dia, mes, ano);
+            USB_Send("Data e hora ajustadas!\r\n");
+        } else {
+            USB_Send("Data/hora invalida. Use DATA=AAAA-MM-DD HH:MM:SS\r\n");
+        }
+        return;
+    }
 
     // Tenta processar a string como um comando de calibração.
     if (USB_ProcessCalibrationCommand((uint8_t*)rx_buffer_copy, Len, &gCalibrationData)) {
