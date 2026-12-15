@@ -13,14 +13,14 @@ O firmware foi desenvolvido no STM32CubeIDE para o microcontrolador STM32F103C8T
 - Filtragem digital Butterworth de segunda ordem.
 - Registro de amostras com timestamp.
 - Gravação dos dados em arquivo `.txt` no cartão SD.
-- Comunicação USB CDC para mensagens de status e comandos de calibração.
+- Comunicação USB CDC para mensagens de status, calibração e ajuste do relógio.
 
 ## Hardware utilizado
 
-- STM32F103C8T6.
-- Módulo de cartão SD.
-- Circuitos de condicionamento para sensores analógicos.
-- RTC para controle de data e hora.
+- STM32F103C8T6 com cristal HSE de 8 MHz (clock de 48 MHz). O esquema mostra 16 MHz, mas o firmware está configurado para 8 MHz.
+- Módulo de cartão SD em SPI2: PB13 (SCK), PB14 (MISO), PB15 (MOSI) e PB12 (CS).
+- Circuitos de condicionamento para sensores analógicos (PA0 a PA7).
+- RTC interno com cristal de 32,768 kHz (LSE) e bateria CR2032 no VBAT, mantendo data e hora sem alimentação.
 - Interface USB para comunicação com o host.
 
 ## Formato dos dados
@@ -30,6 +30,15 @@ Os dados são salvos em linhas de texto com campos separados por ponto e vírgul
 ```txt
 YYYY-MM-DD HH:MM:SS;T1=0.00V;C1=0.00A;TEMP1=0.00C;MASSA1=0.00kg;T2=0.00V;C2=0.00A;TEMP2=0.00C;MASSA2=0.00kg
 ```
+
+## Comandos USB
+
+Com a placa conectada, abra a porta serial virtual (USB CDC) em qualquer terminal e envie:
+
+- Ajuste do relógio: `DATA=2025-06-12 14:30:00`
+- Calibração (um ou mais parâmetros separados por vírgula): `T1_OFF=2047,T1_COEFF=0.1075`
+
+Parâmetros de calibração aceitos: `T1`, `T2` (tensão), `C1`, `C2` (corrente), `TEMP1`, `TEMP2` (temperatura) e `MASSA1`, `MASSA2` (massa), cada um com os sufixos `_OFF` e `_COEFF`. O valor convertido é `(leitura_adc - OFF) * COEFF`.
 
 ## Estrutura do repositório
 
