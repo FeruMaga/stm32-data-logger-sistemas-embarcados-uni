@@ -1,5 +1,5 @@
 /*
- * adc_sensors.h
+ * adc_sensor.h
  *
  *  Created on: Jun 12, 2025
  *      Author: FeruMaga
@@ -63,10 +63,7 @@ void ADC_Sensor_Init(ADC_HandleTypeDef* hadc);
 void ADC_Sensor_StartConversion(void);
 void ADC_Sensor_HandleDMA_Complete(void);
 
-float ADC_Sensor_Convert_Tensao(uint16_t adc_raw, float offset, float coeff);
-float ADC_Sensor_Convert_Corrente(uint16_t adc_raw, float offset, float coeff);
-float ADC_Sensor_Convert_Temperatura(uint16_t adc_raw, float offset, float coeff);
-float ADC_Sensor_Convert_Massa(uint16_t adc_raw, float offset, float coeff);
+float ADC_Sensor_Convert(uint16_t adc_raw, float offset, float coeff);
 
 
 float ADC_Sensor_GetTensao1(void);

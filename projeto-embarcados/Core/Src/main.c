@@ -164,12 +164,11 @@ int main(void)
 		                 ADC_Sensor_GetTemperatura2(),
 		                 ADC_Sensor_GetMassa2());
 
-		        SD_Status_t sd_write_status; // Variável para armazenar o status da escrita no SD
 
 		        // Verifica a flag global 'g_sd_card_full' ANTES de tentar escrever.
 		        // Se o cartão já foi marcado como cheio/com problema, evitamos a chamada da função de escrita.
 		        if (!g_sd_card_full) {
-		            sd_write_status = SD_Logger_WriteData(logBuffer); // Tenta escrever a string de log no cartão SD
+		            SD_Logger_WriteData(logBuffer); // Tenta escrever a string de log no cartão SD
 		        }
 		  }
 	  }

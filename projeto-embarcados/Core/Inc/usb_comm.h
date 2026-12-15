@@ -1,5 +1,5 @@
 /*
- * usb.h
+ * usb_comm.h
  *
  *  Created on: Jun 12, 2025
  *      Author: FeruMaga
